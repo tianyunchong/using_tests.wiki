@@ -32,11 +32,38 @@ mkdir /etc/confd
 ./bin/confd
 ```
 #### 使用说明
-http://xiaorui.cc/2015/01/25/confd%E5%92%8Cetcd%E5%AE%9E%E7%8E%B0%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86%E5%8F%8A%E8%87%AA%E5%8A%A8%E5%8F%91%E7%8E%B0/ 
+[confd和etcd实现配置管理及模板使用](http://xiaorui.cc/2015/01/25/confd%E5%92%8Cetcd%E5%AE%9E%E7%8E%B0%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86%E5%8F%8A%E8%87%AA%E5%8A%A8%E5%8F%91%E7%8E%B0/ )
+
+[Etcd+Confd实现Nginx配置文件自动管理](http://blog.51cto.com/lizhenliang/1910150)
 ```shell
 #安装etcd,并启动
 ./etcd
 #安装confd,并启动
 ./bin/confd
 # 如何生成配置文件
+### 新增配置模板
+vim /etc/confd/templates/myconfig.conf.tmpl
+
+[myconfig]
+database_url = {{getv "/myapp/database/url"}}
+database_user = {{getv "/myapp/database/user"}} 
+
+
+### 新增配置文件
+vim /etc/confd/conf.d/myconfig.toml
+
+[template]
+src = "myconfig.conf.tmpl"                                                                                                                                                                                      
+dest = "/tmp/myconfig.conf"
+keys = [
+    "/myapp/database/url",
+    "/myapp/database/user",
+]
+
+
+### cli执行生成下配置文件
+### 配置文件为/tmp/myconfig.conf, 根据上面的配置文件
+confd -onetime -backend etcd -node http://127.0.0.1:2379
+
+
 ```
