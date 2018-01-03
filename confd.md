@@ -50,6 +50,7 @@ database_user = {{getv "/myapp/database/user"}}
 
 
 ### 新增配置文件
+### keys配置项作用，confd检测的keys，如果改变会重新生成配置文件
 vim /etc/confd/conf.d/myconfig.toml
 
 [template]
@@ -65,5 +66,15 @@ keys = [
 ### 配置文件为/tmp/myconfig.conf, 根据上面的配置文件
 confd -onetime -backend etcd -node http://127.0.0.1:2379
 
-
 ```
+
+
+#### 使用感想
+##### 好处
+1. confd基于etcd,可以实现分布式和强一致性
+2. confd可以动态监控etcd中的key值，如果发生变化，动态生成配置文件
+3. confd支持多种后端存储consul,zookeeper, mysql, redis等
+##### 缺点
+1. confd只是动态生成了配置文件，需要配置多个模板和confd配置文件，根据需要生成的配置文件数目
+2. confd动态生成配置文件，一台机器应该只能固定位置存放配置文件
+3. confd不支持动态建立配置目录，因此一旦配置文件过多，或者需要目录结构组织，除非实现生成好目录结构
