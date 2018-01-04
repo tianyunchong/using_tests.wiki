@@ -65,7 +65,8 @@ keys = [
 ### cli执行生成下配置文件
 ### 配置文件为/tmp/myconfig.conf, 根据上面的配置文件
 confd -onetime -backend etcd -node http://127.0.0.1:2379
-
+### 时间轮训生成配置文件
+confd -interval=60 -backend etcd -node http://127.0.0.1:2379 &
 ```
 
 
