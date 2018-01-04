@@ -71,6 +71,17 @@ confd -onetime -backend etcd -node http://127.0.0.1:2379
 confd -interval=60 -backend etcd -node http://127.0.0.1:2379 &
 ```
 
+#### 配置说明
+```shell
+conf.d下配置
+keys 代表监控节点变动，如果不填，可能会影响到生成配置文件的数据获取, 导致无法获取到内容
+
+#获取/app/dev/test/节点下的节点值，但是注意，如果/app/dev/test/下只是目录节点，什么也不会输出,必须非目录节点
+{{range gets "/app/dev/test/*"}}
+{{.Value}}
+{{end}}
+```
+
 
 #### 使用感想
 ##### 好处
