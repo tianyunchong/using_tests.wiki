@@ -9,4 +9,7 @@ tar xzvf etcd-v2.3.0-alpha.1-linux-amd64.tar.gz
 vim ~/.bashrc
 export ETCD=/usr/local/etcd
 export PATH=$PATH:$ETCD
+
+# 集群配置etcd
+https://www.cnblogs.com/opama/p/5836674.html
 ```
