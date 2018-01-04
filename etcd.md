@@ -13,3 +13,8 @@ export PATH=$PATH:$ETCD
 # 集群配置etcd
 https://www.cnblogs.com/opama/p/5836674.html
 ```
+
+### 使用etcdctl
+```shell
+etcdctl get /app/test/tst
+```
