@@ -35,6 +35,8 @@ mkdir /etc/confd
 [confd和etcd实现配置管理及模板使用](http://xiaorui.cc/2015/01/25/confd%E5%92%8Cetcd%E5%AE%9E%E7%8E%B0%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86%E5%8F%8A%E8%87%AA%E5%8A%A8%E5%8F%91%E7%8E%B0/ )
 
 [Etcd+Confd实现Nginx配置文件自动管理](http://blog.51cto.com/lizhenliang/1910150)
+
+[Confd+etcd实现高可用自动发现](http://www.361way.com/confd-etcd/5470.html)
 ```shell
 #安装etcd,并启动
 ./etcd
