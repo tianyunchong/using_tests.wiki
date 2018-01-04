@@ -81,7 +81,10 @@ keys 代表监控节点变动，如果不填，可能会影响到生成配置文
 {{.Value}}
 {{end}}
 ```
-
+#节点值分割输出
+{{range split (getv "/app/dev/test/conf_keys") ":"}}
+{{.}}
+{{end}}
 
 #### 使用感想
 ##### 好处
