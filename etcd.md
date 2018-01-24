@@ -22,19 +22,24 @@ etcdctl get /app/test/tst
 ### 集群配置
 ```shell
 ./etcd --name infra0 --initial-advertise-peer-urls http://192.168.8.165:2380 \
-  --listen-peer-urls http://192.168.8.165:2380 \
-  --listen-client-urls http://192.168.8.165:2379,http://127.0.0.1:2379 \
+  --listen-peer-urls http://0.0.0.0:2380 \
+  --listen-client-urls http://0.0.0.0:2379,http://0.0.0.0:4001 \
   --advertise-client-urls http://192.168.8.165:2379 \
   --initial-cluster-token etcd-cluster-1 \
   --initial-cluster infra0=http://192.168.8.165:2380,infra1=http://192.168.8.152:2380 \
   --initial-cluster-state new
 
 
+etcd --name  infra0    --listen-peer-urls  http://0.0.0.0:2380  --listen-client-urls  http://192.168.8.165:2379,http://127.0.0.1:2379  --advertise-client-urls  http://192.168.8.165:2379
+
+
   ./etcd --name infra1 --initial-advertise-peer-urls http://192.168.8.152:2380 \
-  --listen-peer-urls http://192.168.8.152:2380 \
-  --listen-client-urls http://192.168.8.152:2379,http://127.0.0.1:2379 \
+  --listen-peer-urls http://0.0.0.0:2380 \
+  --listen-client-urls http://0.0.0.0:2379,http://0.0.0.0:4001 \
   --advertise-client-urls http://192.168.8.152:2379 \
   --initial-cluster-token etcd-cluster-1 \
   --initial-cluster infra0=http://192.168.8.165:2380,infra1=http://192.168.8.152:2380 \
   --initial-cluster-state new
+
+  etcd --name  infra0    --listen-peer-urls  http://0.0.0.0:2380  --listen-client-urls  http://192.168.8.152:2379,http://127.0.0.1:2379  --advertise-client-urls  http://192.168.8.152:2379
 ```
