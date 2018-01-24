@@ -30,7 +30,7 @@ etcdctl get /app/test/tst
   --initial-cluster-state new
 
 
-  ./etcd --name infra0 --initial-advertise-peer-urls http://192.168.8.152:2380 \
+  ./etcd --name infra1 --initial-advertise-peer-urls http://192.168.8.152:2380 \
   --listen-peer-urls http://192.168.8.152:2380 \
   --listen-client-urls http://192.168.8.152:2379,http://127.0.0.1:2379 \
   --advertise-client-urls http://192.168.8.152:2379 \
