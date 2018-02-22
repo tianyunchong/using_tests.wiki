@@ -18,6 +18,10 @@ https://www.cnblogs.com/opama/p/5836674.html
 ```shell
 etcdctl get /app/test/tst
 ```
+### 单机启动
+```shell
+nohup ./etcd  --data-dir ./data.etcd/  --listen-client-urls http://0.0.0.0:2379 --advertise-client-urls http://0.0.0.0:2379 & >./log/etcd.log
+```
 
 ### 集群配置
 ```shell
