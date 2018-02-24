@@ -20,7 +20,7 @@ etcdctl get /app/test/tst
 ```
 ### 单机启动
 ```shell
-nohup ./etcd  --data-dir ./data.etcd/  --listen-client-urls http://0.0.0.0:2379 --advertise-client-urls http://0.0.0.0:2379 & >./log/etcd.log
+nohup ./etcd  --data-dir ./data.etcd/  --listen-client-urls http://172.20.12.100:2379,http://127.0.0.1:2379 --advertise-client-urls http://172.20.10.109:2379 & >./log/etcd.log
 ```
 
 ### 集群配置
